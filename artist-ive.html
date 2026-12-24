@@ -216,17 +216,99 @@ a.an{color:inherit;text-decoration:underline;text-decoration-color:var(--pink);t
 .ax a.ac small{margin-top:8px;font-size:13px}.ax a.ac em{font-style:normal;font-weight:800;font-size:12px;position:absolute;top:12px;right:12px;color:var(--mute)}
 .lkfoot{font-size:11px;opacity:.6;margin:40px 0 20px}
 @media(max-width:900px){.ap-head{grid-template-columns:minmax(0,1fr)}.ap-head aside{order:-1}}
+
+.sx-top{border-bottom:1px solid var(--soft);background:var(--bg)}
+.sx-top .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:24px;padding:14px 0}
+.sx-top .tn-logo{font-size:34px}.sx-top .tn-logo i{width:28px;height:28px;box-shadow:inset 0 0 0 7px #111,inset 0 0 0 10px var(--lime)}
+.sx-search{display:flex;max-width:520px;width:100%;justify-self:center;border:2px solid var(--ink)}
+.sx-search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:500 15px/1 "Pretendard Variable",Pretendard,system-ui,sans-serif;padding:11px 14px;outline:none}
+.sx-search button{all:unset;cursor:pointer;background:var(--ink);color:var(--bg);font-weight:800;font-size:14px;padding:0 16px}
+.sx-search:focus-within{outline:3px solid var(--pink)}
+.sx-util{display:flex;gap:16px;font-weight:800;font-size:14px;white-space:nowrap}.sx-util a{color:var(--ink);text-decoration:none}
+.sx-nav{border-bottom:3px solid var(--ink);position:sticky;top:0;background:var(--bg);z-index:20}
+.sx-nav .wrap{display:flex;flex-wrap:nowrap;gap:2px;overflow-x:auto;scrollbar-width:none;padding-top:0;padding-bottom:0;-webkit-overflow-scrolling:touch}.sx-nav .wrap::-webkit-scrollbar{display:none}
+.sx-nav a{flex:none;padding:13px 14px;font-weight:800;font-size:15px;white-space:nowrap;color:var(--ink);text-decoration:none;border-bottom:4px solid transparent}
+.sx-nav a:hover{color:var(--pink)}.sx-nav a[aria-current=page]{color:var(--pink);border-bottom-color:var(--pink)}
+.sx-nav a.dim{color:var(--mute);margin-left:auto}
+.sx-foot{margin-top:70px;border-top:3px solid var(--ink);padding:30px 0 40px;font-size:14px;color:var(--mute)}
+.sx-foot .wrap{display:grid;grid-template-columns:1.2fr 2fr;gap:30px}
+.sx-foot b{display:block;color:var(--ink);font:900 22px/1 "Pretendard Variable",Pretendard,system-ui,sans-serif;margin-bottom:10px}
+.sx-foot ul{list-style:none;margin:0;padding:0;columns:3;column-gap:20px}.sx-foot li{margin:0 0 8px}.sx-foot a{color:var(--ink);text-decoration:none}
+.sx-h{font:900 26px/1.1 "Pretendard Variable",Pretendard,system-ui,sans-serif;margin:34px 0 4px;padding-bottom:10px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:end;gap:12px}
+.sx-h a,.sx-h small{font:800 13px/1 "Pretendard Variable",Pretendard,system-ui,sans-serif;color:var(--mute);text-decoration:none}
+.sx-h a:hover{color:var(--pink)}
+.sx-hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;margin:26px 0 10px}
+.sx-hero .lead{margin:0;grid-template-columns:minmax(0,1fr)}.sx-hero .lead .in{padding:22px 26px 26px}
+.sx-hero .lead h1{font-size:clamp(24px,2.6vw,34px);font-weight:800}
+.sx-tops{display:flex;flex-direction:column}
+.sx-tops a{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--soft);color:var(--ink);text-decoration:none}
+.sx-tops a:first-child{padding-top:0}
+.sx-tops img,.sx-tops .ph{width:120px;aspect-ratio:16/9;object-fit:cover;background:var(--soft);display:block}
+.sx-tops b{font-size:16px;line-height:1.35}.sx-tops small{display:block;color:var(--mute);font-size:12px;margin-top:6px}
+.sx-tops a:hover b,.sx-cards a:hover b{color:var(--pink)}
+.sx-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:16px}
+.sx-cards a{color:var(--ink);text-decoration:none}
+.sx-cards img,.sx-cards .ph{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--soft);display:block;margin-bottom:8px}
+.sx-cards b{display:block;font-size:15px;line-height:1.4}.sx-cards small{display:block;color:var(--mute);font-size:12px;margin-top:4px}
+.sx-yrs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.sx-yrs a{font-weight:800;font-size:13px;padding:6px 10px;border:2px solid var(--ink);color:var(--ink);text-decoration:none}
+.sx-yrs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.sx-mon{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.sx-mon a{flex:none;font-size:13px;font-weight:700;padding:5px 9px;background:var(--soft);color:var(--ink);text-decoration:none}
+.sx-mon a small{color:var(--mute);margin-left:4px}.sx-mon a:hover{background:var(--lime);color:#111}
+.side .sx-ychip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.side .sx-ychip a{text-align:center;padding:8px 0;background:var(--soft);font-weight:800;font-size:13px;color:var(--ink);text-decoration:none}
+.side .sx-achip{display:flex;flex-wrap:wrap;gap:6px}.side .sx-achip a{font-size:13px;font-weight:700;padding:5px 9px;border:1px solid var(--ink);color:var(--ink);text-decoration:none}
+.side .sx-achip a small{color:var(--mute);margin-left:3px}
+.sx-filters{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 4px}
+.sx-filters select{font:700 14px "Pretendard Variable",Pretendard,system-ui,sans-serif;padding:8px 10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+.sx-big{max-width:none;margin:26px 0 0}.sx-big input{font-size:20px;padding:16px 18px}
+.sx-count{color:var(--mute);font-weight:700;font-size:14px;margin:14px 0 0}
+.sx-morebtn{all:unset;cursor:pointer;display:block;text-align:center;margin:22px 0 0;padding:13px;border:2px solid var(--ink);font-weight:800}
+.sx-morebtn[hidden]{display:none}.sx-morebtn:hover{background:var(--ink);color:var(--bg)}
+.sx-pg-h1{font:900 clamp(30px,4vw,46px)/1.05 "Pretendard Variable",Pretendard,system-ui,sans-serif;margin:30px 0 4px}
+mark{background:var(--lime);color:#111}
+@media(max-width:640px){
+ .sx-top .wrap{padding:10px 0 12px}.sx-top .tn-logo{font-size:23px;gap:8px}.sx-top .tn-logo i{width:20px;height:20px;box-shadow:inset 0 0 0 5px #111,inset 0 0 0 7px var(--lime)}
+ .sx-search input{font-size:16px;padding:9px 12px}.sx-search button{padding:0 14px}
+ .sx-nav{box-shadow:0 2px 0 var(--ink)}.sx-nav{border-bottom-width:1px}
+ .sx-nav .wrap{mask-image:linear-gradient(90deg,#000 88%,transparent)}.sx-nav a{padding:11px 10px;font-size:14px;border-bottom-width:3px}
+ main.wrap{padding-inline:16px}
+ .sx-hero{margin:14px -16px 0;gap:6px}.sx-hero .lead .in{padding:16px 16px 20px;gap:10px}.sx-hero .lead h1{font-size:22px;line-height:1.3}.sx-hero .lead p{font-size:14px}
+ .sx-hero>div{padding:0 16px}
+ .sx-tops a{grid-template-columns:minmax(0,1fr) 96px;gap:12px;padding:12px 0}.sx-tops a>img,.sx-tops a>.ph{order:2;width:96px}.sx-tops b{font-size:15px}
+ .sx-h{font-size:21px;margin-top:26px}
+ .art{grid-template-columns:minmax(0,1fr) 108px;gap:12px;padding:16px 0}.art>.th{order:2;align-self:start}.art>div{order:1}
+ .art h2{font-size:16px;line-height:1.4;margin-bottom:6px}
+ .art p{font-size:13px;line-height:1.55;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .art .meta2{font-size:12px;gap:6px 8px}.art .meta2 .chip{font-size:11px;padding:2px 6px}
+ .art .th .av{width:28px;height:28px;border-width:2px}.art .th.noimg{font-size:16px}
+ .month{font-size:22px;margin-top:22px}
+ .sx-cards{gap:14px}.sx-cards b{font-size:14px}
+ .sx-pg-h1{font-size:30px;margin-top:20px}.sx-mon{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.sx-mon a{white-space:nowrap}
+ .side{margin-top:10px}.side h3{font-size:19px}
+ .sx-big input{font-size:17px;padding:12px 14px}.sx-filters select{flex:1}
+ .sx-foot{margin-top:40px;padding-bottom:60px}
+ body.ar main.wrap article{padding:0}.ar-h1{font-size:26px!important;line-height:1.3!important}
+ .ar-body p{font-size:17px!important;line-height:1.8!important}.ar-pn{grid-template-columns:1fr!important}.ar-more{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+ .ar-vid,.ar-cover{margin-left:-16px!important;margin-right:-16px!important}.ar-cover img{max-width:none!important}
+}
+.sx-totop{position:fixed;right:14px;bottom:16px;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:900;text-decoration:none;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+.sx-totop.on{opacity:.9;pointer-events:auto}
+@media(max-width:900px){
+ .sx-top .wrap{grid-template-columns:1fr auto;gap:10px 14px}.sx-search{grid-column:1/-1;grid-row:2;max-width:none}
+ .sx-top .tn-logo{font-size:26px}.sx-util{gap:12px;font-size:13px}.sx-util .hide-m{display:none}
+ .sx-hero{grid-template-columns:minmax(0,1fr)}.sx-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sx-foot .wrap{grid-template-columns:1fr}.sx-foot ul{columns:2}.sx-nav a{padding:11px 11px;font-size:14px}}
 </style>
 </head>
 <body>
-<header class="tn-top"><div class="wrap">
-<div class="l"><a href="archive.html">Archive</a><a href="artists.html">Artists</a></div>
-<a class="tn-logo" href="./"><i></i>SEOUL SPIN</a>
-<div class="r"><a href="artist-ive-ko.html" hreflang="ko">한국어</a></div>
-</div></header>
+<header class="sx-top"><div class="wrap"><a class="tn-logo" href="./"><i></i>SEOUL SPIN</a><form class="sx-search" action="search.html" role="search"><input type="search" name="q" placeholder="Search stories or artists" aria-label="Search"><button type="submit">Search</button></form><div class="sx-util"><a class="hide-m" href="https://www.youtube.com/@seoulspin">YouTube</a><a class="hide-m" href="https://www.instagram.com/seoulspin.kpop/">Instagram</a><a href="artist-ive-ko.html" hreflang="ko">한국어</a></div></div></header>
+<nav class="sx-nav" aria-label="News"><div class="wrap"><a href="./">Home</a><a href="sec-news.html">News</a><a href="sec-charts.html">Charts</a><a href="sec-release.html">Releases</a><a href="sec-awards.html">Awards &amp; lists</a><a href="sec-live.html">Tours &amp; festivals</a><a href="sec-genre.html">K-R&amp;B &amp; hip-hop</a><a href="sec-industry.html">Industry</a><a href="sec-column.html">Columns</a><a href="artists.html" aria-current=page>Artists</a><a href="archive.html">Archive</a></div></nav>
 <main class="wrap">
 <div class="crumb"><a href="./">Home</a> &gt; <a href="artists.html">Artists</a> &gt; IVE</div>
 <div class="ap-head"><div><h1>IVE</h1><div class="kn">아이브</div><section class="ap-news"><h2>Seoul Spin stories <small style="font:800 14px Pretendard,system-ui,sans-serif;color:var(--mute)">4 stories</small></h2><article class="art"><a class="th" href="n20261128-the-grammys-new-asian-pop-category-seen.html"><img loading="lazy" src="https://i.ytimg.com/vi/CcVO4G95dwM/mqdefault.jpg" alt=""></a><div><h2><a href="n20261128-the-grammys-new-asian-pop-category-seen.html" style="color:inherit;text-decoration:none">The Grammys&#x27; new Asian pop category, seen from Southeast Asia</a></h2><p>A category built for us that the four biggest K-pop agencies sat out. Fans here can cheer IVE and KiiiKiii, and still ask the fair question: does a regional box help, or does it fence the music in?</p><div class="meta2"><time datetime="2026-11-28">Nov 28, 2026</time><span>Source: <a href="https://www.koreaherald.com/article/10939069" rel="noopener">Korea Herald</a></span></div></div></article><article class="art"><a class="th" href="n20261121-mama-in-osaka-bts-take-artist-of.html"><img loading="lazy" src="https://i.ytimg.com/vi/a1vHjBy85TU/mqdefault.jpg" alt=""></a><div><h2><a href="n20261121-mama-in-osaka-bts-take-artist-of.html" style="color:inherit;text-decoration:none">MAMA in Osaka: BTS take Artist of the Year, CORTIS take Song of the Year</a></h2><p>At Kyocera Dome Osaka, <a class="an" href="artist-bts.html">BTS</a> won Artist and Album of the Year and <a class="an" href="artist-cortis.html">CORTIS</a> won Song of the Year with &#x27;RedRed&#x27;, 15 months after debuting. BIGBANG received Music Visionary of the Year, IVE won Best Female Group and <a class="an" href="artist-enhypen.html">ENHYPEN</a> won Fans&#x27; Choice.</p><div class="meta2"><time datetime="2026-11-21">Nov 21, 2026</time><span>Source: <a href="https://www.koreatimes.co.kr/entertainment/20261121/bts-wins-5-mama-awards-as-cortis-takes-song-of-the-year" rel="noopener">Korea Times</a> · <a href="https://www.billboard.com/music/awards/2026-mama-awards-winners-list-1236387006/" rel="noopener">Billboard</a></span></div></div></article><article class="art"><a class="th" href="n20261116-jennie-earns-two-grammy-nominations-as-big.html"><img loading="lazy" src="https://i.ytimg.com/vi/CcVO4G95dwM/mqdefault.jpg" alt=""></a><div><h2><a href="n20261116-jennie-earns-two-grammy-nominations-as-big.html" style="color:inherit;text-decoration:none">Jennie earns two Grammy nominations as big agencies skip the new Asian pop category</a></h2><p>&#x27;Dracula&#x27; with Tame Impala is up for Record of the Year and Best Pop Duo/Group Performance. HYBE, SM, JYP and YG reportedly did not submit to the new Asian pop category, where IVE and KiiiKiii are nominated. The ceremony is Feb. 7, 2027.</p><div class="meta2"><time datetime="2026-11-16">Nov 16, 2026</time><span>Source: <a href="https://www.koreaherald.com/article/10939069" rel="noopener">Korea Herald</a> · <a href="https://www.koreatimes.co.kr/entertainment/20261116/jennie-nominated-for-grammy-awards-record-of-the-year-for-dracula" rel="noopener">Korea Times</a></span></div></div></article><article class="art"><a class="th" href="n20261006-ive-illit-and-riize-set-up-an.html"><img loading="lazy" src="https://i.ytimg.com/vi/rsNhWkC4neE/mqdefault.jpg" alt=""></a><div><h2><a href="n20261006-ive-illit-and-riize-set-up-an.html" style="color:inherit;text-decoration:none">IVE, ILLIT and RIIZE set up an Oct. 26 collision</a></h2><p>IVE scheduled the EP &#x27;Looks Can Kill&#x27; for Oct. 26 after a pre-release track on Oct. 19, and <a class="an" href="artist-illit.html">ILLIT</a> set its fifth mini album &#x27;BREAK EVEN&#x27; for 6 p.m. the same day. <a class="an" href="artist-riize.html">RIIZE</a> joined the same weekend.</p><div class="meta2"><time datetime="2026-10-06">Oct 6, 2026</time><span>Source: <a href="https://www.koreatimes.co.kr/entertainment/k-pop/20261006/ive-illit-riize-collide-as-october-k-pop-comeback-race-heats-up" rel="noopener">Korea Times</a></span></div></div></article></section></div><aside class="ibox"><h3>IVE</h3><dl><dt>Profile</dt><dd>Group</dd><dt>Agency</dt><dd>STARSHIP Entertainment</dd><dt>Debut</dt><dd>2021</dd></dl><div class="ltree"><a href="https://x.com/IVEstarship" rel="noopener">X @IVEstarship</a><a href="https://www.youtube.com/results?search_query=IVE%20official" rel="noopener">YouTube</a><a href="https://open.spotify.com/search/IVE" rel="noopener">Spotify</a></div></aside></div>
 </main>
+<footer class="sx-foot"><div class="wrap"><div><b>SEOUL SPIN</b>K-pop and K-R&amp;B news and columns. Every story links its source.<br><br>Tips &amp; corrections: <a href="mailto:seoulspin.kpop@gmail.com">seoulspin.kpop@gmail.com</a><br><a href="https://www.youtube.com/@seoulspin">YouTube</a> · <a href="https://www.instagram.com/seoulspin.kpop/">Instagram</a> · <a href="https://www.threads.net/@seoulspin.kpop">Threads</a> · <a href="https://x.com/SeoulSpin">X</a><br><br>© 2026 Seoul Spin</div><ul><li><a href="./">Home</a></li><li><a href="sec-news.html">News</a></li><li><a href="sec-charts.html">Charts</a></li><li><a href="sec-release.html">Releases</a></li><li><a href="sec-awards.html">Awards &amp; lists</a></li><li><a href="sec-live.html">Tours &amp; festivals</a></li><li><a href="sec-genre.html">K-R&amp;B &amp; hip-hop</a></li><li><a href="sec-industry.html">Industry</a></li><li><a href="sec-column.html">Columns</a></li><li><a href="artists.html">Artists</a></li><li><a href="search.html">Search</a></li><li><a href="archive-2026.html">2026</a></li></ul></div></footer>
+<a class="sx-totop" href="#" aria-label="Top">↑</a><script>{const b=document.querySelector(".sx-totop");addEventListener("scroll",()=>b.classList.toggle("on",scrollY>900),{passive:true})}</script>
 </body>
 </html>
