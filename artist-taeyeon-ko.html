@@ -90,7 +90,7 @@ h2{font-size:clamp(32px,4vw,46px)}
 .staff strong{font:900 22px/1.1 "Pretendard Variable",Pretendard,system-ui,sans-serif;display:block}
 .staff .beat{display:inline-block;background:var(--lime);color:#111;font-weight:800;font-size:12px;line-height:1.3;padding:3px 8px;margin:6px 0 4px}
 .staff .col{display:block;font-weight:800;font-size:14px}
-.staff q{display:block;color:var(--mute);font-size:13px;margin-top:6px}
+.staff q{display:none}
 /* pick + watch */
 .pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
 .slot{border:3px dashed var(--line);padding:28px;position:relative;min-height:240px;display:grid;place-content:center;text-align:center}
@@ -267,6 +267,41 @@ a.an{color:inherit;text-decoration:underline;text-decoration-color:var(--pink);t
 .sx-morebtn[hidden]{display:none}.sx-morebtn:hover{background:var(--ink);color:var(--bg)}
 .sx-pg-h1{font:900 clamp(30px,4vw,46px)/1.05 "Pretendard Variable",Pretendard,system-ui,sans-serif;margin:30px 0 4px}
 mark{background:var(--lime);color:#111}
+.sx-subs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}.sx-subs a{display:inline-flex;gap:6px;align-items:center;padding:8px 13px;border:2px solid var(--ink);font-weight:800;font-size:14px;color:var(--ink);text-decoration:none}
+.sx-subs a small{color:var(--mute);font-size:12px}.sx-subs a[aria-current=page]{background:var(--ink);color:var(--bg)}.sx-subs a[aria-current=page] small{color:var(--soft)}.sx-subs a:hover{background:var(--lime);color:#111}
+.sx-subh{color:var(--pink)}
+.sx-mono{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;color:#111;font:900 14px/1 "Pretendard Variable",Pretendard,system-ui,sans-serif;vertical-align:middle}
+.ar-meta img,.ar-meta .sx-mono{width:28px;height:28px;margin-right:6px;vertical-align:middle;image-rendering:pixelated}
+.sx-card{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;max-width:680px;margin:44px auto 0;padding:18px;border:2px solid var(--ink)}
+.sx-card .big{width:72px;height:72px;image-rendering:pixelated;font-size:30px;border-radius:0}
+.sx-card .sx-mono.big{border-radius:50%}
+.sx-card small{display:block;color:var(--mute);font-weight:800;font-size:12px;letter-spacing:.02em}
+.sx-card b{display:block;font:900 20px/1.2 "Pretendard Variable",Pretendard,system-ui,sans-serif;margin:3px 0}.sx-card b a{color:var(--ink);text-decoration:none}
+.sx-card p{margin:0;color:var(--mute);font-size:14px}
+.sx-staff{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:22px 0}
+.sx-staff article{border:2px solid var(--ink);padding:16px;scroll-margin-top:70px}
+.sx-staff .hd{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:10px}
+.sx-staff .hd img,.sx-staff .hd .sx-mono{width:56px;height:56px;image-rendering:pixelated;font-size:24px}
+.sx-staff b{display:block;font:900 19px/1.2 "Pretendard Variable",Pretendard,system-ui,sans-serif}.sx-staff small{color:var(--mute);font-weight:800;font-size:12px}
+.sx-staff p{margin:0 0 8px;font-size:14px;color:var(--mute)}.sx-staff ul{margin:0;padding-left:16px;font-size:14px;line-height:1.5}.sx-staff li a{color:var(--ink)}
+.sx-cal{max-width:560px;margin:18px 0 0;border:2px solid var(--ink)}
+.sx-cal-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:2px solid var(--ink)}
+.sx-cal-bar b{font:900 20px/1 "Pretendard Variable",Pretendard,system-ui,sans-serif}
+.sx-cal-bar button{all:unset;cursor:pointer;font:900 24px/1 system-ui;padding:2px 12px}.sx-cal-bar button:disabled{opacity:.2;cursor:default}
+.sx-cal-g{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.sx-cal-g span{padding:8px 0;font-size:12px;font-weight:800;color:var(--mute)}
+.sx-cal-g button{all:unset;position:relative;aspect-ratio:1/1;display:grid;place-items:center;font-weight:700;font-size:15px;color:var(--mute);border-top:1px solid var(--soft)}
+.sx-cal-g button.on{color:var(--ink);font-weight:900;cursor:pointer}.sx-cal-g button.on::after{content:"";position:absolute;bottom:18%;width:6px;height:6px;border-radius:50%;background:var(--pink)}
+.sx-cal-g button.on:hover{background:var(--soft)}.sx-cal-g button.sel{background:var(--ink);color:var(--bg)}.sx-cal-g button.sel::after{background:var(--lime)}
+@media(max-width:640px){
+ .al-head h1{font-size:34px}.al-head{gap:10px}.al-f button{padding:6px 10px;font-size:13px}
+ .al-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:6px 0;top:45px}.al-bar a,.al-bar span{flex:none;min-width:28px;font-size:14px}
+ .ax{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ag .ax{margin:8px 0 6px}
+ .ax a,.ax a.ac{padding:10px;gap:1px}.ax b{font-size:17px}.ax a.ac i{font-size:12px}.ax a.ac small{margin-top:4px;font-size:11px}.ax a.ac em{top:8px;right:8px;font-size:11px}
+ .ag h2{font-size:22px;margin-top:16px}
+ .sx-subs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.sx-subs a{flex:none;padding:7px 11px;font-size:13px}
+ .sx-card{grid-template-columns:56px minmax(0,1fr);padding:14px;gap:12px}.sx-card .big{width:56px;height:56px}
+}
 @media(max-width:640px){
  .sx-top .wrap{padding:10px 0 12px}.sx-top .tn-logo{font-size:23px;gap:8px}.sx-top .tn-logo i{width:20px;height:20px;box-shadow:inset 0 0 0 5px #111,inset 0 0 0 7px var(--lime)}
  .sx-search input{font-size:16px;padding:9px 12px}.sx-search button{padding:0 14px}
@@ -303,12 +338,12 @@ mark{background:var(--lime);color:#111}
 </head>
 <body>
 <header class="sx-top"><div class="wrap"><a class="tn-logo" href="ko.html"><i></i>SEOUL SPIN</a><form class="sx-search" action="search-ko.html" role="search"><input type="search" name="q" placeholder="기사·아티스트 검색" aria-label="검색"><button type="submit">검색</button></form><div class="sx-util"><a class="hide-m" href="https://www.youtube.com/@seoulspin">YouTube</a><a class="hide-m" href="https://www.instagram.com/seoulspin.kpop/">Instagram</a><a href="artist-taeyeon.html" hreflang="en">English</a></div></div></header>
-<nav class="sx-nav" aria-label="뉴스"><div class="wrap"><a href="ko.html">홈</a><a href="sec-news-ko.html">뉴스</a><a href="sec-charts-ko.html">차트</a><a href="sec-release-ko.html">컴백·발매</a><a href="sec-awards-ko.html">시상식·결산</a><a href="sec-live-ko.html">공연·투어</a><a href="sec-genre-ko.html">K-R&amp;B·힙합</a><a href="sec-industry-ko.html">산업·글로벌</a><a href="sec-column-ko.html">칼럼</a><a href="artists-ko.html" aria-current=page>아티스트</a><a href="archive-ko.html">지난 기사</a></div></nav>
+<nav class="sx-nav" aria-label="뉴스"><div class="wrap"><a href="ko.html">홈</a><a href="sec-kpop-ko.html">K팝</a><a href="sec-hiphop-ko.html">K힙합·R&amp;B</a><a href="sec-column-ko.html">칼럼</a><a href="calendar-ko.html">캘린더</a><a href="artists-ko.html" aria-current=page>아티스트</a><a href="archive-ko.html">지난 기사</a></div></nav>
 <main class="wrap">
 <div class="crumb"><a href="ko.html">홈</a> &gt; <a href="artists-ko.html">아티스트</a> &gt; 태연</div>
 <div class="ap-head"><div><h1>태연</h1><div class="kn">TAEYEON</div><section class="ap-news"><h2>Seoul Spin 기사 <small style="font:800 14px Pretendard,system-ui,sans-serif;color:var(--mute)">3 건</small></h2><article class="art"><a class="th" href="n20261130-taeyeon-releases-unspecial-her-first-full-length-ko.html"><img loading="lazy" src="https://i.ytimg.com/vi/facbcD1b2B4/mqdefault.jpg" alt=""></a><div><h2><a href="n20261130-taeyeon-releases-unspecial-her-first-full-length-ko.html" style="color:inherit;text-decoration:none">태연, 5년 만의 정규 &#x27;Unspecial&#x27;</a></h2><p>12곡이 R&amp;B, 베드룸 팝, 팝 소울, 하우스 팝을 넘나들며 익숙함 속에 바래 가는 일상과 관계를 그린다. 성수동 팝업은 12월 7일까지 열린다.</p><div class="meta2"><time datetime="2026-11-30">2026.11.30</time><span>출처: <a href="https://www.koreatimes.co.kr/entertainment/k-pop/20261130/taeyeon-finds-meaning-in-ordinary-with-deeply-personal-new-album-unspecial" rel="noopener">Korea Times</a> · <a href="https://www.forbes.com/sites/laurasirikul/2026/11/11/k-pop-starlet-taeyeon-to-release-unspecial-album-in-november/" rel="noopener">Forbes</a></span></div></div></article><article class="art"><a class="th" href="n20261121-four-solo-queens-four-very-different-looks-ko.html"><img loading="lazy" src="https://i.ytimg.com/vi/facbcD1b2B4/mqdefault.jpg" alt=""></a><div><h2><a href="n20261121-four-solo-queens-four-very-different-looks-ko.html" style="color:inherit;text-decoration:none">솔로 퀸 넷, 룩도 넷</a></h2><p><a class="an" href="artist-nayeon-ko.html">나연</a>은 달콤하게, <a class="an" href="artist-cl-ko.html">CL</a>은 세게, <a class="an" href="artist-wendy-ko.html">웬디</a>는 흐릿하고 부드럽게, 태연은 일상처럼. 그룹으로 데뷔한 네 사람이 그룹이 원하던 모습이 아니라 지금의 자기 모습을 입고 나왔다.</p><div class="meta2"><time datetime="2026-11-21">2026.11.21</time><span>출처: <a href="https://www.koreatimes.co.kr/entertainment/k-pop/20261120/k-pop-solo-queens-square-off-in-late-november-showdown" rel="noopener">Korea Times</a></span></div></div></article><article class="art"><a class="th" href="n20261120-four-solo-queens-in-ten-days-nayeon-ko.html"><img loading="lazy" src="https://i.ytimg.com/vi/0JQ9k6kcKVs/mqdefault.jpg" alt=""></a><div><h2><a href="n20261120-four-solo-queens-in-ten-days-nayeon-ko.html" style="color:inherit;text-decoration:none">열흘 새 솔로 퀸 넷: 나연·CL·웬디·태연</a></h2><p><a class="an" href="artist-nayeon-ko.html">나연</a>의 싱글 앨범 &#x27;NA-sty&#x27;(타이틀곡 &#x27;BABY ANGEL&#x27;), 11월 13일 더블랙레이블과 계약한 <a class="an" href="artist-cl-ko.html">CL</a>의 첫 곡 &#x27;ICONIC&#x27;, <a class="an" href="artist-wendy-ko.html">웬디</a>의 네 번째 EP &#x27;Gleam Hour&#x27;, 태연의 &#x27;Unspecial&#x27;이 열흘 남짓 사이에 쏟아졌다.</p><div class="meta2"><time datetime="2026-11-20">2026.11.20</time><span>출처: <a href="https://www.koreatimes.co.kr/entertainment/k-pop/20261120/k-pop-solo-queens-square-off-in-late-november-showdown" rel="noopener">Korea Times</a></span></div></div></article></section></div><aside class="ibox"><h3>태연</h3><dl><dt>프로필</dt><dd>솔로</dd><dt></dt><dd>소녀시대 멤버</dd><dt>소속사</dt><dd>SM Entertainment</dd><dt>데뷔</dt><dd>2007</dd></dl><div class="ltree"><a href="https://www.youtube.com/results?search_query=TAEYEON%20official" rel="noopener">유튜브</a><a href="https://open.spotify.com/search/TAEYEON" rel="noopener">스포티파이</a></div></aside></div>
 </main>
-<footer class="sx-foot"><div class="wrap"><div><b>SEOUL SPIN</b>K팝·K-R&amp;B 뉴스와 칼럼. 모든 기사에 출처를 답니다.<br><br>제보·정정: <a href="mailto:seoulspin.kpop@gmail.com">seoulspin.kpop@gmail.com</a><br><a href="https://www.youtube.com/@seoulspin">YouTube</a> · <a href="https://www.instagram.com/seoulspin.kpop/">Instagram</a> · <a href="https://www.threads.net/@seoulspin.kpop">Threads</a> · <a href="https://x.com/SeoulSpin">X</a><br><br>© 2026 Seoul Spin</div><ul><li><a href="ko.html">홈</a></li><li><a href="sec-news-ko.html">뉴스</a></li><li><a href="sec-charts-ko.html">차트</a></li><li><a href="sec-release-ko.html">컴백·발매</a></li><li><a href="sec-awards-ko.html">시상식·결산</a></li><li><a href="sec-live-ko.html">공연·투어</a></li><li><a href="sec-genre-ko.html">K-R&amp;B·힙합</a></li><li><a href="sec-industry-ko.html">산업·글로벌</a></li><li><a href="sec-column-ko.html">칼럼</a></li><li><a href="artists-ko.html">아티스트</a></li><li><a href="search-ko.html">검색</a></li><li><a href="archive-2026-ko.html">2026</a></li></ul></div></footer>
+<footer class="sx-foot"><div class="wrap"><div><b>SEOUL SPIN</b>K팝·K-R&amp;B 뉴스와 칼럼. 모든 기사에 출처를 답니다.<br><br>제보·정정: <a href="mailto:seoulspin.kpop@gmail.com">seoulspin.kpop@gmail.com</a><br><a href="https://www.youtube.com/@seoulspin">YouTube</a> · <a href="https://www.instagram.com/seoulspin.kpop/">Instagram</a> · <a href="https://www.threads.net/@seoulspin.kpop">Threads</a> · <a href="https://x.com/SeoulSpin">X</a><br><br>© 2026 Seoul Spin</div><ul><li><a href="ko.html">홈</a></li><li><a href="sec-kpop-ko.html">K팝</a></li><li><a href="sec-hiphop-ko.html">K힙합·R&amp;B</a></li><li><a href="sec-column-ko.html">칼럼</a></li><li><a href="artists-ko.html">아티스트</a></li><li><a href="staff-ko.html">필진·기자</a></li><li><a href="calendar-ko.html">캘린더</a></li><li><a href="search-ko.html">검색</a></li><li><a href="archive-2026-ko.html">2026</a></li></ul></div></footer>
 <a class="sx-totop" href="#" aria-label="Top">↑</a><script>{const b=document.querySelector(".sx-totop");addEventListener("scroll",()=>b.classList.toggle("on",scrollY>900),{passive:true})}</script>
 </body>
 </html>
