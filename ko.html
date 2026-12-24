@@ -38,6 +38,7 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;ma
 /* scripts Anton does not cover: bold system font, Anton kept for Latin, no fake bold */
 html:is(:lang(ko),:lang(ja),:lang(zh),:lang(th)) :is(h1,h2,h3,.slot b,.kma strong,.radar strong,.sched b){font-family:Anton,system-ui,sans-serif;font-weight:800;font-synthesis:none;line-height:1.3}
 html:lang(vi) :is(h1,h2,h3){line-height:1.2}
+html:lang(ko) body{word-break:keep-all;overflow-wrap:break-word}
 .band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin-inline:auto}
 .tape{display:inline-block;font:800 14px/1.2 Archivo,system-ui,sans-serif;padding:8px 14px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);background:var(--lime);color:#111;transform:rotate(-2deg)}
@@ -195,7 +196,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:
 
 <footer class="band"><div class="wrap">
 <div><b style="font:400 26px/1 Anton,Impact,sans-serif;color:var(--ink)">SEOUL SPIN</b><p data-i="owner">Seoul Spin은 한국 레이블 로우키레코즈(LowKey Records)가 운영합니다. 우리 레이블 소속 아티스트는 항상 'LowKey Records artist'로 표시합니다.</p><p data-i="foot1">음악 뉴스 속 사실은 공식 발표와 이름을 밝힌 매체에서 가져오고, 기사마다 아래에 링크를 단다. 뮤직비디오 스틸은 각 레이블 소유이며 보도 목적으로만 쓰고 출처를 밝힌다.</p><p><span data-i="contact">제보·보도·아티스트 투고:</span> <a href="mailto:seoulspin.kpop@gmail.com">seoulspin.kpop@gmail.com</a> · Instagram <a href="https://www.instagram.com/seoulspin.kpop/">@seoulspin.kpop</a></p></div>
-<div><p><span data-i="stills">스틸:</span> Hearts2Hearts "RUDE!" (SMTOWN), KiiiKiii "404 (New Era)" and IVE "BANG BANG" (STARSHIP), NMIXX "Crescendo" (JYP Entertainment), izna "METRONOME" (izna official).</p><p><span data-i="kmaRes">한국대중음악상 결과:</span> <a href="https://en.wikipedia.org/wiki/23rd_Korean_Music_Awards">23rd Korean Music Awards</a>. SUMIN: <a href="https://sports.khan.co.kr/en/article/202608131508007">Sports Kyunghyang</a>. Crush: <a href="https://www.allkpop.com/article/2025/08/crush-announces-comeback-after-2-years-with-fang">allkpop</a>.</p></div>
+<div><p><span data-i="stills">스틸:</span> 하츠투하츠 'RUDE!'(SMTOWN), 키키 '404 (New Era)'·아이브 'BANG BANG'(STARSHIP), 엔믹스 'Crescendo'(JYP Entertainment), 이즈나 'METRONOME'(izna official).</p><p><span data-i="kmaRes">한국대중음악상 결과:</span> <a href="https://en.wikipedia.org/wiki/23rd_Korean_Music_Awards">제23회 한국대중음악상</a>. 수민: <a href="https://sports.khan.co.kr/en/article/202608131508007">스포츠경향</a>. 크러쉬: <a href="https://www.allkpop.com/article/2025/08/crush-announces-comeback-after-2-years-with-fang">올케이팝</a>.</p></div>
 </div></footer>
 
 <script>
