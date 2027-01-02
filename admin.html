@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Seoul Spin 관리자</title>
+<style>
+:root{--bg:#0f0f10;--card:#1a1a1c;--line:#2c2c30;--fg:#f2f2f2;--mut:#9a9aa2;--acc:#d4ff3a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 Pretendard,-apple-system,"Malgun Gothic",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 80px}
+h1{font-size:22px;margin:0 0 4px}
+.mut{color:var(--mut);font-size:13px}
+.tabs{display:flex;gap:8px;margin:18px 0}
+.tabs button{flex:1}
+button{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font:inherit;cursor:pointer}
+button.on,button.pri{background:var(--acc);color:#111;border-color:var(--acc);font-weight:700}
+button:disabled{opacity:.5;cursor:wait}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+input,textarea,select{width:100%;background:#111;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit}
+textarea{min-height:220px;resize:vertical}
+textarea.short{min-height:64px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.row{grid-template-columns:1fr}}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+#log{white-space:pre-wrap;font-size:13px;color:var(--mut);margin-top:10px}
+.ok{color:var(--acc)} .err{color:#ff7a7a}
+.hide{display:none}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Seoul Spin 관리자</h1>
+<div class="mut">저장하면 GitHub에 바로 올라가고 1~2분 뒤 사이트에 반영돼요. 목록·아카이브·아티스트 페이지는 다음 전체 빌드 때 함께 갱신돼요.</div>
+
+<div class="card" id="tokCard">
+  <b>GitHub 토큰</b>
+  <div class="mut">seoulspin/seoulspin.github.io 저장소에 Contents 읽기·쓰기 권한만 준 fine-grained 토큰을 넣어 주세요. 이 브라우저에만 저장되고 다른 곳으로 보내지 않아요.</div>
+  <label>토큰</label>
+  <input id="tok" type="password" autocomplete="off" placeholder="github_pat_...">
+  <div class="act"><button class="pri" id="tokSave">저장</button><button id="tokDel">지우기</button><span id="tokState" class="mut"></span></div>
+</div>
+
+<div class="tabs"><button id="tEdit" class="on">기사 수정</button><button id="tNew">새 기사</button></div>
+
+<section id="pEdit">
+  <div class="card">
+    <label>기사 주소 또는 파일 이름 (영어·한국어 어느 쪽이든)</label>
+    <input id="eUrl" placeholder="https://seoulspin.github.io/n20240502-....html">
+    <div class="act"><button class="pri" id="eLoad">불러오기</button></div>
+  </div>
+  <div id="eForm" class="hide">
+    <div class="card">
+      <label>유튜브 ID (썸네일·영상)</label><input id="eYt">
+      <div class="row">
+        <div>
+          <label>영어 제목</label><input id="eTen">
+          <label>영어 요약</label><textarea class="short" id="eSen"></textarea>
+          <label id="eBenL">영어 본문 (문단 사이 빈 줄)</label><textarea id="eBen"></textarea>
+        </div>
+        <div>
+          <label>한국어 제목</label><input id="eTko">
+          <label>한국어 요약</label><textarea class="short" id="eSko"></textarea>
+          <label id="eBkoL">한국어 본문 (문단 사이 빈 줄)</label><textarea id="eBko"></textarea>
+        </div>
+      </div>
+      <div class="mut" style="margin-top:8px">영어 제목을 바꾸면 다음 전체 빌드 때 기사 주소도 바뀌어요.</div>
+      <div class="act"><button class="pri" id="eSave">저장하고 올리기</button><a id="eView" target="_blank" rel="noopener"></a></div>
+    </div>
+  </div>
+</section>
+
+<section id="pNew" class="hide">
+  <div class="card">
+    <div class="row">
+      <div><label>날짜</label><input id="nDate" type="date"></div>
+      <div><label>작성자</label><select id="nBy"><option value="r1">r1 Lee Seo-yeon</option><option value="r2">r2 Jung Woo-jin</option><option value="r3">r3 Bae Ha-rin</option><option value="r4">r4 Moon Ji-ho</option></select></div>
+    </div>
+    <div class="row">
+      <div><label>분류 (영어)</label><input id="nTagEn" value="Release"></div>
+      <div><label>분류 (한국어)</label><input id="nTagKo" value="발매"></div>
+    </div>
+    <label>유튜브 ID (공식 영상, 썸네일로 씀)</label><input id="nYt" placeholder="예: Schz5pIWqQ0">
+    <div class="row">
+      <div><label>출처 이름</label><input id="nSrcN" placeholder="Genie: 아티스트 '앨범'"></div>
+      <div><label>출처 주소</label><input id="nSrcU" placeholder="https://"></div>
+    </div>
+    <div class="row">
+      <div>
+        <label>영어 제목</label><input id="nTen">
+        <label>영어 요약</label><textarea class="short" id="nSen"></textarea>
+        <label>영어 본문 (문단 사이 빈 줄)</label><textarea id="nBen"></textarea>
+      </div>
+      <div>
+        <label>한국어 제목</label><input id="nTko">
+        <label>한국어 요약</label><textarea class="short" id="nSko"></textarea>
+        <label>한국어 본문 (문단 사이 빈 줄)</label><textarea id="nBko"></textarea>
+      </div>
+    </div>
+    <div class="act"><button class="pri" id="nSave">만들고 올리기</button><a id="nView" target="_blank" rel="noopener"></a></div>
+  </div>
+</section>
+
+<div id="log"></div>
+</div>
+
+<script>
+const OWNER='seoulspin', REPO='seoulspin.github.io', BR='main', SITE='https://seoulspin.github.io/';
+const TPL={r1:'n20240108-itzy-release-mini-album-born-to-be',r2:'n20240221-nct-wish-the-last-nct-unit-take',r3:'n20160125-zico-switches-to-r-b-and-ballad',r4:'n20240110-melomances-kim-min-seok-and-sam-ryder'};
+const $=id=>document.getElementById(id);
+const logEl=$('log');
+function log(m,c){const d=document.createElement('div');d.textContent=m;if(c)d.className=c;logEl.prepend(d)}
+const tok=()=>localStorage.getItem('ss_tok')||'';
+function tokState(){$('tokState').textContent=tok()?'저장된 토큰 있음':'토큰 없음'}
+$('tokSave').onclick=()=>{const v=$('tok').value.trim();if(!v)return;localStorage.setItem('ss_tok',v);$('tok').value='';tokState();log('토큰을 이 브라우저에 저장했어요.','ok')};
+$('tokDel').onclick=()=>{localStorage.removeItem('ss_tok');tokState()};
+tokState();
+$('tEdit').onclick=()=>{$('tEdit').classList.add('on');$('tNew').classList.remove('on');$('pEdit').classList.remove('hide');$('pNew').classList.add('hide')};
+$('tNew').onclick=()=>{$('tNew').classList.add('on');$('tEdit').classList.remove('on');$('pNew').classList.remove('hide');$('pEdit').classList.add('hide')};
+$('nDate').value=new Date().toISOString().slice(0,10);
+
+// ---- GitHub ----
+const api=p=>`https://api.github.com/repos/${OWNER}/${REPO}/contents/${p}`;
+const hdr=()=>({'Authorization':'Bearer '+tok(),'Accept':'application/vnd.github+json'});
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+function b64e(s){const b=new TextEncoder().encode(s);let r='';for(let i=0;i<b.length;i+=0x8000)r+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(r)}
+async function getFile(p,optional){
+  const r=await fetch(api(p)+'?ref='+BR+'&t='+Date.now(),{headers:hdr(),cache:'no-store'});
+  if(r.status===404&&optional)return {text:'',sha:null};
+  if(!r.ok)throw new Error(p+' 읽기 실패 ('+r.status+')');
+  const j=await r.json();
+  if(j.content)return {text:b64d(j.content),sha:j.sha};
+  const raw=await fetch(j.download_url+'?t='+Date.now(),{cache:'no-store'});return {text:await raw.text(),sha:j.sha};
+}
+async function putFile(p,text,sha,msg){
+  const body={message:msg,content:b64e(text),branch:BR};if(sha)body.sha=sha;
+  const r=await fetch(api(p),{method:'PUT',headers:{...hdr(),'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok){const t=await r.text();throw new Error(p+' 저장 실패 ('+r.status+') '+t.slice(0,160))}
+  return (await r.json()).content.sha;
+}
+
+// ---- text helpers (Python html.escape와 같게) ----
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#x27;');
+function unesc(s){const t=document.createElement('textarea');t.innerHTML=s;return t.value}
+const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const rep=(h,a,b)=>a?h.split(a).join(b):h;
+const paras=t=>t.replace(/\r/g,'').split(/\n\s*\n+|\n/).map(s=>s.trim()).filter(Boolean);
+function slugOf(date,title){
+  let s=title.toLowerCase().replace(/'/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+  s=s.split('-').slice(0,7).join('-')||'story';
+  return 'n'+date.replace(/-/g,'')+'-'+s;
+}
+function parse(h){
+  const g=(re)=>{const m=h.match(re);return m?m[1]:''};
+  const body=g(/<div class="ar-body">([\s\S]*?)<\/div><div class="ar-src">/)||g(/<div class="ar-body">([\s\S]*?)<\/div>/);
+  const simple=/^(<p>[^<]*<\/p>)*$/.test(body);
+  return {
+    title:unesc(g(/<h1 class="ar-h1">([\s\S]*?)<\/h1>/)),
+    dek:unesc(g(/<meta name="description" content="([^"]*)"/)),
+    yt:g(/youtube-nocookie\.com\/embed\/([\w-]{6,})/),
+    date:g(/<time datetime="([\d-]+)">/),
+    tag:unesc(g(/<span>([^<]*)<\/span><\/div><h1 class="ar-h1">/)),
+    src:g(/<div class="ar-src">([\s\S]*?)<\/div>/),
+    body, simple,
+    text:simple?[...body.matchAll(/<p>([^<]*)<\/p>/g)].map(m=>unesc(m[1])).join('\n\n'):body
+  };
+}
+function walkLd(h,fn){
+  return h.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g,(m,a,j,c)=>{
+    try{const o=JSON.parse(j);const w=v=>{if(Array.isArray(v))return v.map(w);if(v&&typeof v==='object'){for(const k in v)v[k]=w(v[k]);return v}return typeof v==='string'?fn(v):v};return a+JSON.stringify(w(o))+c}catch(e){return m}
+  });
+}
+// 한 페이지에 바꿀 값들을 적용
+function apply(h,old,nw){
+  if(nw.title!==undefined&&nw.title!==old.title)h=rep(h,esc(old.title),esc(nw.title));
+  if(nw.dek!==undefined&&nw.dek!==old.dek)h=rep(h,esc(old.dek),esc(nw.dek));
+  if(nw.yt&&old.yt&&nw.yt!==old.yt)h=rep(h,old.yt,nw.yt);
+  if(nw.bodyHtml!==undefined)h=h.replace('<div class="ar-body">'+old.body+'</div>','<div class="ar-body">'+nw.bodyHtml+'</div>');
+  h=walkLd(h,v=>{
+    if(nw.title!==undefined&&v===old.title)return nw.title;
+    if(nw.dek!==undefined&&v===old.dek)return nw.dek;
+    return v;
+  });
+  return h;
+}
+const bodyHtml=(t,simple)=>simple?paras(t).map(p=>'<p>'+esc(p)+'</p>').join(''):t;
+function busy(b,on){b.disabled=on}
+function need(){if(!tok()){log('먼저 GitHub 토큰을 저장해 주세요.','err');return false}return true}
+
+// ---- 기사 수정 ----
+let E=null;
+$('eLoad').onclick=async()=>{
+  if(!need())return;
+  let v=$('eUrl').value.trim().split('?')[0].split('#')[0].split('/').pop().replace(/\.html$/,'').replace(/-ko$/,'');
+  if(!/^n\d{8}-/.test(v)){log('기사 주소를 확인해 주세요.','err');return}
+  busy($('eLoad'),true);
+  try{
+    const en=await getFile(v+'.html'), ko=await getFile(v+'-ko.html');
+    E={slug:v,en,ko,pe:parse(en.text),pk:parse(ko.text)};
+    $('eYt').value=E.pe.yt;$('eTen').value=E.pe.title;$('eSen').value=E.pe.dek;$('eBen').value=E.pe.text;
+    $('eTko').value=E.pk.title;$('eSko').value=E.pk.dek;$('eBko').value=E.pk.text;
+    $('eBenL').textContent=E.pe.simple?'영어 본문 (문단 사이 빈 줄)':'영어 본문 (HTML, 사진이 있는 기사)';
+    $('eBkoL').textContent=E.pk.simple?'한국어 본문 (문단 사이 빈 줄)':'한국어 본문 (HTML, 사진이 있는 기사)';
+    $('eForm').classList.remove('hide');$('eView').href=SITE+v+'.html';$('eView').textContent='사이트에서 보기';
+    log('불러왔어요: '+v,'ok');
+  }catch(e){log(e.message,'err')}
+  busy($('eLoad'),false);
+};
+$('eSave').onclick=async()=>{
+  if(!E||!need())return;
+  busy($('eSave'),true);
+  try{
+    const yt=$('eYt').value.trim();
+    const ne={title:$('eTen').value.trim(),dek:$('eSen').value.trim(),yt,bodyHtml:bodyHtml($('eBen').value,E.pe.simple)};
+    const nk={title:$('eTko').value.trim(),dek:$('eSko').value.trim(),yt,bodyHtml:bodyHtml($('eBko').value,E.pk.simple)};
+    // 영어 제목은 한국어 페이지 메타에도 쓰일 수 있어 양쪽에 적용
+    let he=apply(E.en.text,E.pe,ne), hk=apply(E.ko.text,E.pk,nk);
+    if(ne.title!==E.pe.title)hk=rep(hk,esc(E.pe.title),esc(ne.title));
+    if(nk.title!==E.pk.title)he=rep(he,esc(E.pk.title),esc(nk.title));
+    const msg='웹 수정: '+E.slug;
+    if(he!==E.en.text)E.en.sha=await putFile(E.slug+'.html',he,E.en.sha,msg);
+    if(hk!==E.ko.text)E.ko.sha=await putFile(E.slug+'-ko.html',hk,E.ko.sha,msg);
+    E.en.text=he;E.ko.text=hk;
+    // 로컬 원고에 되돌려 넣을 기록
+    const ed=await getFile('admin/edits.json',true); let J={}; try{J=ed.text?JSON.parse(ed.text):{}}catch(e){}
+    J[E.slug]={d:E.pe.date,en:[ne.title,ne.dek],ko:[nk.title,nk.dek],yt,
+      ben:E.pe.simple?paras($('eBen').value):null,bko:E.pk.simple?paras($('eBko').value):null,at:new Date().toISOString()};
+    await putFile('admin/edits.json',JSON.stringify(J,null,1),ed.sha,msg);
+    E.pe=parse(he);E.pk=parse(hk);
+    log('저장했어요. 1~2분 뒤 사이트에 반영돼요: '+SITE+E.slug+'.html','ok');
+  }catch(e){log(e.message,'err')}
+  busy($('eSave'),false);
+};
+
+// ---- 새 기사 ----
+function fmtDate(d,l){const [y,m,dd]=d.split('-').map(Number);
+  if(l==='ko')return `${y}년 ${m}월 ${dd}일`;
+  return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]+' '+dd+', '+y}
+function makePage(h,p,tslug,nslug,v,l){
+  h=apply(h,p,{title:v.title,dek:v.dek,yt:v.yt,bodyHtml:paras(v.body).map(x=>'<p>'+esc(x)+'</p>').join('')});
+  h=rep(h,tslug,nslug);
+  h=h.replace(/<time datetime="[\d-]+">[^<]*<\/time>/,`<time datetime="${v.date}">${fmtDate(v.date,l)}</time>`);
+  h=h.replace(/<span>[^<]*<\/span><\/div><h1 class="ar-h1">/,'<span>'+esc(v.tag)+'</span></div><h1 class="ar-h1">');
+  const lab=(p.src.match(/^[^<]*/)||[''])[0];
+  const oldU=(p.src.match(/href="([^"]*)"/)||[])[1];
+  h=h.replace('<div class="ar-src">'+p.src+'</div>','<div class="ar-src">'+lab+'<a href="'+esc(v.srcU)+'" rel="noopener">'+esc(v.srcN)+'</a></div>');
+  h=h.replace(/<nav class="ar-pn">[\s\S]*?<\/nav>/,'');
+  h=walkLd(h,s=>s===p.date?v.date:(oldU&&s===unesc(oldU))?v.srcU:s);
+  return h;
+}
+$('nSave').onclick=async()=>{
+  if(!need())return;
+  const f=id=>$(id).value.trim();
+  const d=f('nDate'),by=$('nBy').value,yt=f('nYt');
+  const req=[['nTen','영어 제목'],['nTko','한국어 제목'],['nSen','영어 요약'],['nSko','한국어 요약'],['nBen','영어 본문'],['nBko','한국어 본문'],['nYt','유튜브 ID'],['nSrcN','출처 이름'],['nSrcU','출처 주소']];
+  for(const [id,n] of req)if(!f(id)){log(n+'을(를) 채워 주세요.','err');return}
+  if(d<'2016-01-01'){log('날짜는 2016-01-01 이후여야 해요.','err');return}
+  if(/[—–]/.test(f('nBen')+f('nBko')+f('nTen')+f('nTko'))){log('긴 줄표(— –)는 쓰지 않아요.','err');return}
+  const pe=paras(f('nBen')),pk=paras(f('nBko'));
+  if(pe.length!==pk.length)log('주의: 영어 '+pe.length+'문단, 한국어 '+pk.length+'문단이에요.','err');
+  const slug=slugOf(d,f('nTen'));
+  busy($('nSave'),true);
+  try{
+    const ex=await fetch(api(slug+'.html')+'?ref='+BR,{headers:hdr()});
+    if(ex.ok)throw new Error('같은 주소의 기사가 이미 있어요: '+slug);
+    const t=TPL[by], te=await getFile(t+'.html'), tk=await getFile(t+'-ko.html');
+    const ve={title:f('nTen'),dek:f('nSen'),body:f('nBen'),yt,date:d,tag:f('nTagEn'),srcN:f('nSrcN'),srcU:f('nSrcU')};
+    const vk={title:f('nTko'),dek:f('nSko'),body:f('nBko'),yt,date:d,tag:f('nTagKo'),srcN:f('nSrcN'),srcU:f('nSrcU')};
+    const pE=parse(te.text),pK=parse(tk.text);
+    let he=makePage(te.text,pE,t,slug,ve,'en'), hk=makePage(tk.text,pK,t,slug,vk,'ko');
+    he=rep(he,esc(pK.title),esc(vk.title));hk=rep(hk,esc(pE.title),esc(ve.title));
+    const msg='웹 새 기사: '+slug;
+    await putFile(slug+'.html',he,null,msg);
+    await putFile(slug+'-ko.html',hk,null,msg);
+    const w=await getFile('admin/web.txt',true);
+    const blk=`=== ${d} | news | ${ve.tag}/${vk.tag}\n@en ${ve.title} || ${ve.dek}\n@ko ${vk.title} || ${vk.dek}\n@yt ${yt}\n@by ${by}\n@src ${ve.srcN} | ${ve.srcU}\n--en\n${pe.join('\n')}\n--ko\n${pk.join('\n')}\n`;
+    await putFile('admin/web.txt',(w.text?w.text.replace(/\n*$/,'\n\n'):'')+blk,w.sha,msg);
+    $('nView').href=SITE+slug+'.html';$('nView').textContent='사이트에서 보기';
+    log('올렸어요. 1~2분 뒤 열려요: '+SITE+slug+'.html (홈·목록에는 다음 전체 빌드 때 들어가요)','ok');
+  }catch(e){log(e.message,'err')}
+  busy($('nSave'),false);
+};
+</script>
+</body>
+</html>
